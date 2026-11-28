@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline';">
+        content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.pvuv.ai; style-src 'self' 'unsafe-inline'; connect-src 'self' https://in.pvuv.ai;">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Demangler Online</title>
     <link rel="stylesheet" href="styles.css">
@@ -63,6 +63,11 @@
                 <p>This tool demangles C++ or Rust symbol names directly
                     in your browser. No data is sent to any server (unless you use the API).</p>
 
+                <h3>Privacy</h3>
+                <p>Entered symbols stay in your browser unless you call the API. Aggregate site traffic is measured with
+                    PVUV Analytics (<code>www.pvuv.ai</code> / <code>in.pvuv.ai</code>) using first-party storage
+                    (<code>_pv_id</code>, <code>_pv_sid</code>, <code>_pv_ft</code>).</p>
+
                 <h3>Usage</h3>
                 <ul>
                     <li>Enter mangled symbol names in the input field (one per line)</li>
@@ -104,6 +109,7 @@ MyBase::~MyBase() const</code></pre>
         </footer>
     </div>
     <script type="module" src="dist/index.js"></script>
+    <script defer src="https://www.pvuv.ai/f.js" data-site="HVzSWWWA" data-api="https://in.pvuv.ai"></script>
 </body>
 
 </html>
